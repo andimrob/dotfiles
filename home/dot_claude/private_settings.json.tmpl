@@ -31,7 +31,12 @@
           "Bash(grep *)" "Bash(rg *)" "Bash(find *)"
           "Bash(rtk grep*)" "Bash(rtk find *)" "Bash(rtk ls *)" "Bash(rtk rg *)" "Bash(rtk cat *)"
           "Bash(rtk git status*)" "Bash(rtk git log*)" "Bash(rtk git diff*)" "Bash(rtk git show*)" "Bash(rtk git branch*)"
-          "Bash(rtk gh pr view*)" "Bash(rtk gh pr list*)" "Bash(rtk gh pr diff*)" "Bash(rtk gh api *)") -}}
+          "Bash(rtk gh pr view*)" "Bash(rtk gh pr list*)" "Bash(rtk gh pr diff*)" "Bash(rtk gh api *)"
+          "Bash(gh pr list *)" "Bash(gh pr view *)" "Bash(gh pr diff *)" "Bash(gh pr comment *)"
+          "Bash(gh api repos/Betterment/retail/pulls/*)" "Bash(gh api repos/Betterment/retail/issues/*)"
+          "Bash(gh api -X DELETE repos/Betterment/retail/issues/*)" "Bash(gh api -X POST repos/Betterment/retail/issues/*)"
+          "Bash(git fetch origin pull/*)" "Bash(git show *)" "Bash(git rev-parse *)"
+          (printf "Bash(%s/.bootstrap/resources/bin/the-book *)" .chezmoi.homeDir) "Bash(the-book *)") -}}
 {{- end -}}
 
 {{- /* ---------- permissions.deny (shared; Edit rules cover Write/Edit/NotebookEdit) ---------- */ -}}
