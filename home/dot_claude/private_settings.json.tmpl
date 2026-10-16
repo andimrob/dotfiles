@@ -36,7 +36,8 @@
           "Bash(gh api repos/Betterment/retail/pulls/*)" "Bash(gh api repos/Betterment/retail/issues/*)"
           "Bash(gh api -X DELETE repos/Betterment/retail/issues/*)" "Bash(gh api -X POST repos/Betterment/retail/issues/*)"
           "Bash(git fetch origin pull/*)" "Bash(git show *)" "Bash(git rev-parse *)"
-          (printf "Bash(%s/.bootstrap/resources/bin/the-book *)" .chezmoi.homeDir) "Bash(the-book *)") -}}
+          (printf "Bash(%s/.bootstrap/resources/bin/the-book *)" .chezmoi.homeDir) "Bash(the-book *)"
+          "Bash(git push origin sorbet-agent/*)" "Bash(git push -u origin sorbet-agent/*)") -}}
 {{- end -}}
 
 {{- /* ---------- permissions.deny (shared; Edit rules cover Write/Edit/NotebookEdit) ---------- */ -}}
@@ -47,7 +48,12 @@
       "Edit(**/.env)" "Edit(**/.env.*)" "Edit(**/secrets/**)" -}}
 
 {{- /* ---------- permissions.ask (shared) ---------- */ -}}
-{{- $ask := list "Bash(git push *)" "Bash(git force-push *)" "Bash(docker *)" "Bash(kubectl *)" "Bash(rm -rf *)" -}}
+{{- $ask := list
+      "Bash(git push --force*)" "Bash(git push * --force*)" "Bash(git push -f*)" "Bash(git push * -f*)" "Bash(git push *+*)"
+      "Bash(git push --delete*)" "Bash(git push * --delete*)" "Bash(git push -d *)" "Bash(git push * -d *)" "Bash(git push *:*)"
+      "Bash(git push * main)" "Bash(git push * main *)" "Bash(git push * master)" "Bash(git push * master *)"
+      "Bash(git push --all*)" "Bash(git push * --all*)" "Bash(git push --mirror*)" "Bash(git push * --mirror*)" "Bash(git -C * push *)"
+      "Bash(git force-push *)" "Bash(docker *)" "Bash(kubectl *)" "Bash(rm -rf *)" -}}
 
 {{- $defaultMode := "acceptEdits" -}}{{- if $isWork }}{{ $defaultMode = "plan" }}{{ end -}}
 {{- $permissions := dict "allow" $allow "deny" $deny "ask" $ask "defaultMode" $defaultMode -}}
