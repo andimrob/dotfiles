@@ -9,6 +9,13 @@
 
 Always use conventional commit style for commit messages (e.g., `fix: resolve rate boost sync race condition`, `feat: add retry logic to sync job`).
 
+## Messages Sent on My Behalf
+
+- Start every message that an agent writes for my account with a line that holds only `🤖💬`. Put the message text on the next line. This covers Slack, Jira, GitHub, email, and any other tool.
+- Use the Unicode emoji characters, not a tool's emoji codes such as `:robot_face:`.
+- Add the marker to drafts that you prepare for me to send, too. I remove it when I rewrite the text myself.
+- This marker does not authorize sending. Get my approval before you send any message.
+
 ## Development Methodology
 
 Always write code using Test-Driven Development (TDD): write failing tests first, then implement the code to make them pass.
