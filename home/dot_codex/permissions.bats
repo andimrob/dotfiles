@@ -39,7 +39,7 @@ decision() {
 
 @test "push, infrastructure, and recursive removal require approval" {
 	render_rules
-	for command in 'git push origin main' 'git push --force origin main' 'git force-push origin main' 'docker ps' 'kubectl get pods' 'rm -rf build'; do
+	for command in 'git push' 'git push origin main' 'git push -u origin feature' 'git push --force origin main' 'git force-push origin main' 'docker ps' 'kubectl get pods' 'rm -rf build'; do
 		read -r -a args <<<"$command"
 		[ "$(decision "${args[@]}")" = prompt ]
 	done
