@@ -1,0 +1,9 @@
+[settings]
+minimum_release_age = "7d"
+
+[tools]
+bats = "1.14.0"
+
+[tasks.test]
+description = "Run the bats tests"
+run = "bats --recursive home"
