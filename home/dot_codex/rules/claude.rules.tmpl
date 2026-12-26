@@ -3,6 +3,10 @@
 # Codex allow rules authorize execution OUTSIDE the sandbox. Filesystem denies
 # and network domain restrictions only protect sandboxed commands.
 # Keep interactive approvals in default.rules; chezmoi does not manage that file.
+
+# Claude only asks about risky pushes, using wildcards such as "git push * main".
+# Codex rules cannot express those, so Codex asks about every push.
+prefix_rule(pattern=["git", "push"], decision="prompt", match=["git push origin main"])
 {{ range $decision, $entries := dict "allow" $claude.permissions.allow "prompt" $claude.permissions.ask -}}
 {{ range $entry := $entries -}}
 {{ if hasPrefix "Bash(" $entry -}}

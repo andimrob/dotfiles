@@ -59,6 +59,9 @@ as well as broad commands such as `find` and `rtk gh api`.
   test/lint/typecheck patterns. The generated file records those as comments;
   their commands retain normal sandbox/approval behavior. Run the direct command
   from its package directory, or approve an exact prefix when needed.
+- Claude asks only about risky pushes, with patterns such as `git push * main`.
+  Codex prefixes cannot represent those, so the template adds one rule that asks
+  before every `git push`. It overrides any narrower push allow.
 - Trailing wildcards attached to an RTK subcommand become whole argument matches
   (`status*` becomes `status`). Exact Claude commands such as `git status` become
   prefixes, including additional arguments.
